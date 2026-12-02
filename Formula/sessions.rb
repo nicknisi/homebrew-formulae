@@ -1,26 +1,26 @@
 class Sessions < Formula
   desc "Find and resume AI coding sessions (Claude Code, Codex, Pi)"
   homepage "https://github.com/nicknisi/sessions"
-  version "1.35.1"
+  version "1.35.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/nicknisi/sessions/releases/download/v#{version}/sessions-darwin-arm64.tar.gz"
-      sha256 "4aaf76e8b23a03da5e5dda45144fe6f0854891233692465728d70a18f5de23b0"
+      sha256 "1485e74cd2bd7f1cf064a01d1fc54ec349c843afb617a6ec31daba500f3b9a8a"
     else
       url "https://github.com/nicknisi/sessions/releases/download/v#{version}/sessions-darwin-x86_64.tar.gz"
-      sha256 "bb1537f2ad1c0f56acf4f9e86b0bc029a6112b1aef45566f174f98747d0e11e0"
+      sha256 "22d2141ef79276c172e8a109b798e3fda9c26df87350d8561a1da5428b62e212"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/nicknisi/sessions/releases/download/v#{version}/sessions-linux-arm64.tar.gz"
-      sha256 "48da7d51b40ddf37c2bfbca97e87031cdfa9ba25f49b9edafdb2d24bce362457"
+      sha256 "0395f5d5fe84b534e41109ddaa30b798e65be401efb4860c1393cf0c2008effb"
     else
       url "https://github.com/nicknisi/sessions/releases/download/v#{version}/sessions-linux-x86_64.tar.gz"
-      sha256 "5630f7b19566181bcdcfe5351da74756d7647e9e5d780d5edac0c154a51a98f7"
+      sha256 "6bd5e792e362f735cf8543f2ab894e4b795893af0597f60f19795a747e7dd012"
     end
   end
 

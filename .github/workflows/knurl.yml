@@ -1,0 +1,29 @@
+name: Sync Knurl
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: knurl-formula
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update from published GitHub asset digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          message=$(gh api repos/nicknisi/knurl/releases/latest | ruby .github/update-knurl.rb)
+          if [[ -z "$message" ]]; then exit 0; fi
+          ruby -c Formula/knurl.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$message" -- Formula/knurl.rb
+          git push origin HEAD:main

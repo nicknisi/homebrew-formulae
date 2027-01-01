@@ -1,6 +1,6 @@
 cask "knurl" do
-  version "0.8.0"
-  sha256 "b52f2752495734498bf667469dd7bbbc02af33c61182991c03680c9cac810632"
+  version "0.9.0"
+  sha256 "3c6f815a5e1a8b319ce1682c8362fe993fdf347bcbf12b91592b5f68c8b9eb00"
 
   url "https://github.com/nicknisi/knurl/releases/download/v#{version}/Knurl.app.zip"
   name "Knurl"

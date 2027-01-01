@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check CLI-only and signed releases
+        run: ruby .github/test-knurl.rb
       - name: Update from published GitHub asset digests
         env:
           GH_TOKEN: ${{ github.token }}
@@ -23,7 +25,12 @@ jobs:
           message=$(gh api repos/nicknisi/knurl/releases/latest | ruby .github/update-knurl.rb)
           if [[ -z "$message" ]]; then exit 0; fi
           ruby -c Formula/knurl.rb
+          git add Formula/knurl.rb
+          if [[ -f Casks/knurl.rb ]]; then
+            ruby -c Casks/knurl.rb
+            git add Casks/knurl.rb
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "$message" -- Formula/knurl.rb
+          git commit -m "$message"
           git push origin HEAD:main

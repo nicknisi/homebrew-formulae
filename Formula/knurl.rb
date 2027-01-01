@@ -1,11 +1,11 @@
 class Knurl < Formula
   desc "Manage AU05 keypads, MX Master 4 mice and Elgato Key Lights"
   homepage "https://github.com/nicknisi/knurl"
-  version "0.2.0"
+  version "0.4.0"
 
   on_macos do
     url "https://github.com/nicknisi/knurl/releases/download/v#{version}/knurl-darwin-arm64.tar.gz"
-    sha256 "848c6df14b4fb66dcfb15d0b794816b06a18b02ca5b0969d7a72c22334ead163"
+    sha256 "a79d04ce392595fa76a5dde3aa9985bb241b837463f4e287664b51a3d1a4c962"
 
     depends_on arch: :arm64
     depends_on macos: :sequoia
@@ -14,10 +14,10 @@ class Knurl < Formula
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/nicknisi/knurl/releases/download/v#{version}/knurl-linux-arm64.tar.gz"
-      sha256 "bb8bc2a397b4f4a289644c8e5136399a4826c27a195039e3d37b663e509596aa"
+      sha256 "895efbc02d5b821c4766d23ee9bda99875d794967f84f413a461f78e7681b0ae"
     else
       url "https://github.com/nicknisi/knurl/releases/download/v#{version}/knurl-linux-x86_64.tar.gz"
-      sha256 "2e79d7a8e3cd5b14f23b50cbdcfd90feca0ec8717c2bdabef615d3672f264e49"
+      sha256 "44a861d0d02980952feb317221e99b73ba5977502958d780eb3c0fd23b462b7a"
     end
   end
 

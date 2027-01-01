@@ -23,6 +23,7 @@ class Knurl < Formula
 
   def install
     libexec.install "knurl", "knurl-gui"
+    libexec.install "knurl-camera" if File.exist?("knurl-camera")
     libexec.install "lib" if OS.linux?
     bin.install_symlink libexec/"knurl", libexec/"knurl-gui"
     pkgshare.install "example.json"

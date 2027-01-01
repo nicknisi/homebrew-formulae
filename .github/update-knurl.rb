@@ -10,6 +10,7 @@ original = File.read(path)
 current = original[/^  version "([^"]+)"/, 1] or abort "Missing formula version"
 abort "Refusing a downgrade" if Gem::Version.new(version) < Gem::Version.new(current)
 formula = original.sub(%(version "#{current}"), %(version "#{version}"))
+formula.sub!(/^  revision \d+\n/, "") if current != version
 %w[darwin-arm64 linux-arm64 linux-x86_64].each do |target|
   name = "knurl-#{target}.tar.gz"
   asset = assets.fetch(name)

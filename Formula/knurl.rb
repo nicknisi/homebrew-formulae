@@ -26,12 +26,15 @@ class Knurl < Formula
       app = libexec/"Knurl.app"
       tools = app/"Contents/MacOS"
       tools.install "knurl", "knurl-gui", "knurl-camera" => "KnurlDesktop"
+      # Releases after 0.7.0 include the icon.
+      (app/"Contents/Resources").install "knurl.icns" if File.exist?("knurl.icns")
       (app/"Contents/Info.plist").write <<~PLIST
         <?xml version="1.0" encoding="UTF-8"?>
         <plist version="1.0"><dict>
           <key>CFBundleName</key><string>Knurl</string>
           <key>CFBundleIdentifier</key><string>com.github.nicknisi.knurl.desktop</string>
           <key>CFBundleExecutable</key><string>KnurlDesktop</string>
+          <key>CFBundleIconFile</key><string>knurl</string>
           <key>CFBundlePackageType</key><string>APPL</string>
           <key>CFBundleShortVersionString</key><string>#{version}</string>
           <key>CFBundleVersion</key><string>#{version}</string>
